@@ -1,0 +1,106 @@
+// Import all of Bootstrap’s CSS
+@import "bootstrap/scss/bootstrap";
+
+// ==========================================================================
+// 1. Theme Variables
+// ==========================================================================
+$edu-navy:      #1e3a8a; // Professional academic blue
+$edu-teal:      #0d9488; // Accent color representing growth
+$bg-light:      #f8fafc; // Clean, light grey background
+$white:         #ffffff;
+$dark-neutral:  #0f172a;
+
+// Mixins for repeated layouts
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// ==========================================================================
+// 2. Global Styles
+// ==========================================================================
+body {
+    background-color: $bg-light;
+    font-family: system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+// Custom Utility Classes using SCSS variables
+.bg-edu-navbar { 
+    background-color: $edu-navy !important; 
+}
+
+.text-edu-navy { 
+    color: $edu-navy !important; 
+}
+
+.text-edu-teal { 
+    color: $edu-teal !important; 
+}
+
+// ==========================================================================
+// 3. Component Styles
+// ==========================================================================
+
+// Interactive Buttons
+.btn-edu {
+    background-color: $edu-teal;
+    border-color: $edu-teal;
+    color: $white;
+    transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+
+    &:hover {
+        background-color: darken($edu-teal, 8%);
+        border-color: darken($edu-teal, 8%);
+        color: $white;
+    }
+}
+
+// Modular Framework Cards
+.pillar-card {
+    border: none;
+    border-radius: 12px;
+    background: $white;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba($edu-navy, 0.1) !important;
+    }
+
+    // Target child elements nested inside the card
+    .card-body {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .card-text {
+        flex-grow: 1;
+    }
+}
+
+// Graphic Containers for Hero & Section Icons
+.icon-container {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    background-color: rgba($edu-teal, 0.1);
+    color: $edu-teal;
+    font-size: 1.5rem;
+    @include flex-center;
+}
+
+// Landing Header
+.hero-banner {
+    background: linear-gradient(135deg, $edu-navy 0%, $dark-neutral 100%);
+    color: $white;
+    padding: 60px 0;
+    border-bottom: 5px solid $edu-teal;
+}
